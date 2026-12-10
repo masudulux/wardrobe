@@ -1,5 +1,5 @@
 // Network-first for the app shell, cache fallback when offline. Google APIs are never cached.
-const CACHE = 'wardrobe-v2';
+const CACHE = 'wardrobe-v3';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
