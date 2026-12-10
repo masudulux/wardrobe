@@ -64,11 +64,12 @@ function loadData() {
   return { version: 1, items: [], categories: DEFAULT_CATEGORIES.slice(), categoriesUpdatedAt: 0 };
 }
 function loadSettings() {
-  const def = { here: 'uttara', clientId: location.hostname === 'masudulux.github.io' ? DEFAULT_CLIENT_ID : '', signedIn: false, folderId: null, fileId: null, pendingDeletes: [], lastSync: 0 };
+  const def = { here: 'uttara', clientId: '', signedIn: false, folderId: null, fileId: null, pendingDeletes: [], lastSync: 0 };
   try { return Object.assign(def, JSON.parse(localStorage.getItem(K_SET)) || {}); } catch (e) { return def; }
 }
 let data = loadData();
 let settings = loadSettings();
+if (!settings.clientId && location.hostname === 'masudulux.github.io') settings.clientId = DEFAULT_CLIENT_ID;
 // v1 stored laundry as a location; it is now a status that keeps the house
 function migrate(d) {
   for (const i of d.items) if (i.location === 'laundry') { i.location = settings.here || 'uttara'; i.inLaundry = true; }
