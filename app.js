@@ -15,6 +15,8 @@ const HOUSES = ['uttara', 'panthopath'];
 const PLACES = ['uttara', 'panthopath', 'bag']; // where an item physically is; laundry is a status on top
 const DEFAULT_CATEGORIES = ['Shirt', 'T-shirt', 'Panjabi', 'Pants', 'Jeans', 'Jacket', 'Sweater', 'Shoes', 'Sleepwear', 'Accessories', 'Other'];
 const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
+// OAuth Web client for https://masudulux.github.io (Google Cloud project: wardrobe-517313). Not a secret.
+const DEFAULT_CLIENT_ID = '936577635609-beg8rmdfk8tcqjuc54l2cuv86o93frm1.apps.googleusercontent.com';
 const FOLDER_NAME = 'Cloth Tracker';
 const DATA_FILE = 'clothes.json';
 const HISTORY_MAX = 20;
@@ -62,7 +64,7 @@ function loadData() {
   return { version: 1, items: [], categories: DEFAULT_CATEGORIES.slice(), categoriesUpdatedAt: 0 };
 }
 function loadSettings() {
-  const def = { here: 'uttara', clientId: '', signedIn: false, folderId: null, fileId: null, pendingDeletes: [], lastSync: 0 };
+  const def = { here: 'uttara', clientId: location.hostname === 'masudulux.github.io' ? DEFAULT_CLIENT_ID : '', signedIn: false, folderId: null, fileId: null, pendingDeletes: [], lastSync: 0 };
   try { return Object.assign(def, JSON.parse(localStorage.getItem(K_SET)) || {}); } catch (e) { return def; }
 }
 let data = loadData();
